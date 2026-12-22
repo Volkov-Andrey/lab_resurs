@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Вход{% endblock %}
+{% block auth_content %}
+<h2 class="auth-heading">Вход в систему</h2><p class="auth-subtitle">Введите данные своей учётной записи.</p>
+<form method="post" action="{{ url_for('main.login', next=request.args.get('next','')) }}">
+  <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="next" value="{{ request.args.get('next','') }}">
+  <div class="field"><label for="username">Логин</label><input id="username" name="username" autocomplete="username" required value="{{ username }}" autofocus></div>
+  <div class="field"><label for="password">Пароль</label><input id="password" name="password" type="password" autocomplete="current-password" required></div>
+  <button class="button auth-submit" type="submit">Войти <span aria-hidden="true">→</span></button>
+</form>
+<div class="auth-links">Нет учётной записи? <a href="{{ url_for('main.register') }}">Создать аккаунт владельца данных</a></div>
+{% endblock %}

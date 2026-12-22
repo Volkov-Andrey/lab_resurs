@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}Регистрация{% endblock %}
+{% block auth_content %}
+<h2 class="auth-heading">Создать аккаунт</h2><p class="auth-subtitle">Новая учётная запись получает роль владельца данных.</p>
+<form method="post"><input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+  <div class="field"><label for="full_name">Имя</label><input id="full_name" name="full_name" required value="{{ full_name }}" autocomplete="name"></div>
+  <div class="field"><label for="username">Логин</label><input id="username" name="username" required value="{{ username }}" autocomplete="username"></div>
+  <div class="field"><label for="password">Пароль</label><input id="password" name="password" type="password" required minlength="12" autocomplete="new-password"><span class="field-help">Не менее 12 символов.</span></div>
+  <div class="field"><label for="password_repeat">Повторите пароль</label><input id="password_repeat" name="password_repeat" type="password" required minlength="12" autocomplete="new-password"></div>
+  <button class="button auth-submit" type="submit">Зарегистрироваться</button>
+</form>
+<div class="auth-links">Уже зарегистрированы? <a href="{{ url_for('main.login') }}">Войти</a></div>
+{% endblock %}

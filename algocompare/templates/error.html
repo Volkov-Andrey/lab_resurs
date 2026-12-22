@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block title %}Ошибка {{ code }}{% endblock %}
+{% block content %}
+<div class="card error-card"><div class="eyebrow">СИСТЕМНОЕ СООБЩЕНИЕ</div><div class="error-code">{{ code }}</div><h1 class="section-title">Не удалось выполнить действие</h1><p class="page-subtitle" style="margin:0 auto 18px">{{ message }}</p>{% if current_user() %}<a class="button" href="{{ url_for('main.dashboard') }}">Вернуться на панель</a>{% else %}<a class="button" href="{{ url_for('main.login') }}">На страницу входа</a>{% endif %}</div>
+{% endblock %}
+{% block auth_content %}<div class="error-card"><div class="error-code">{{ code }}</div><h1 class="section-title">Не удалось выполнить действие</h1><p class="page-subtitle">{{ message }}</p><a class="button" href="{{ url_for('main.login') }}">На страницу входа</a></div>{% endblock %}
